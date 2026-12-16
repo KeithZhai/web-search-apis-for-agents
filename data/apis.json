@@ -1,0 +1,415 @@
+{
+  "checked": "2026-12-16",
+  "apis": [
+    {
+      "api": "Brave Search API",
+      "endpoint": {
+        "value": "GET or POST https://api.search.brave.com/res/v1/web/search",
+        "source": "https://api-dashboard.search.brave.com/app/documentation/web-search/query"
+      },
+      "auth": {
+        "value": "`X-Subscription-Token` header",
+        "source": "https://api-dashboard.search.brave.com/app/documentation/web-search/query"
+      },
+      "result_fields": {
+        "value": "`title`, `url`, `description`, `extra_snippets`",
+        "source": "https://api-dashboard.search.brave.com/app/documentation/web-search/query"
+      },
+      "page_content": {
+        "value": "No full page; `extra_snippets` adds extra excerpts",
+        "source": "https://api-dashboard.search.brave.com/app/documentation/web-search/query"
+      },
+      "news_research": {
+        "value": "News: separate endpoint `/res/v1/news/search`",
+        "source": "https://api-dashboard.search.brave.com/app/documentation/news-search/query"
+      },
+      "date_filters": {
+        "value": "`freshness`: `pd`, `pw`, `pm`, `py`, or `YYYY-MM-DDtoYYYY-MM-DD`",
+        "source": "https://api-dashboard.search.brave.com/app/documentation/web-search/query"
+      },
+      "domain_filters": {
+        "value": "`site:` in the query; Goggles (`goggles`)",
+        "source": "https://api-dashboard.search.brave.com/app/documentation/web-search/query"
+      },
+      "sdks": {
+        "value": "None listed on the API docs pages checked",
+        "source": "https://api-dashboard.search.brave.com/app/documentation/news-search/query"
+      },
+      "mcp": {
+        "value": "`@brave/brave-search-mcp-server` (github.com/brave/brave-search-mcp-server)",
+        "source": "https://www.npmjs.com/package/@brave/brave-search-mcp-server"
+      },
+      "docs": "https://api-dashboard.search.brave.com/app/documentation/web-search",
+      "checked": "2026-12-16"
+    },
+    {
+      "api": "Exa",
+      "endpoint": {
+        "value": "POST https://api.exa.ai/search",
+        "source": "https://exa.ai/docs/reference/search"
+      },
+      "auth": {
+        "value": "`x-api-key` header or `Authorization: Bearer`",
+        "source": "https://exa.ai/docs/reference/search"
+      },
+      "result_fields": {
+        "value": "`title`, `url`, `publishedDate`, `author`, `id`, `image`, `favicon`, plus `text` / `highlights` / `summary` when requested",
+        "source": "https://exa.ai/docs/reference/search"
+      },
+      "page_content": {
+        "value": "Yes: `contents.text`, `contents.highlights`, `contents.summary`",
+        "source": "https://exa.ai/docs/reference/search"
+      },
+      "news_research": {
+        "value": "`category`: `news`, `publication`, `company`, `personal site`, `financial report`, `people`",
+        "source": "https://exa.ai/docs/reference/search"
+      },
+      "date_filters": {
+        "value": "`startPublishedDate`, `endPublishedDate` (ISO 8601)",
+        "source": "https://exa.ai/docs/reference/search"
+      },
+      "domain_filters": {
+        "value": "`includeDomains`, `excludeDomains`",
+        "source": "https://exa.ai/docs/reference/search"
+      },
+      "sdks": {
+        "value": "Python `exa-py`, JS/TS `exa-js`",
+        "source": "https://exa.ai/docs/llms.txt"
+      },
+      "mcp": {
+        "value": "Hosted: https://mcp.exa.ai/mcp",
+        "source": "https://exa.ai/docs/llms.txt"
+      },
+      "docs": "https://exa.ai/docs",
+      "checked": "2026-12-16"
+    },
+    {
+      "api": "Firecrawl",
+      "endpoint": {
+        "value": "POST https://api.firecrawl.dev/v2/search",
+        "source": "https://docs.firecrawl.dev/api-reference/endpoint/search"
+      },
+      "auth": {
+        "value": "`Authorization: Bearer` header",
+        "source": "https://docs.firecrawl.dev/authentication.md"
+      },
+      "result_fields": {
+        "value": "`title`, `description`, `url`; news items add `snippet`, `date`; scrape fields (e.g. `markdown`) when requested",
+        "source": "https://docs.firecrawl.dev/api-reference/endpoint/search"
+      },
+      "page_content": {
+        "value": "Yes: `scrapeOptions.formats` (e.g. markdown, html, summary)",
+        "source": "https://docs.firecrawl.dev/api-reference/endpoint/search"
+      },
+      "news_research": {
+        "value": "`sources`: `web`, `news`, `images`, `papers`, `alexandria`; `categories`: `research`, `pdf`, `developer`, `gov`",
+        "source": "https://docs.firecrawl.dev/api-reference/endpoint/search"
+      },
+      "date_filters": {
+        "value": "`tbs` (`qdr:h/d/w/m/y`, custom `cdr` range, `sbd:1`) or structured `date` range",
+        "source": "https://docs.firecrawl.dev/api-reference/endpoint/search"
+      },
+      "domain_filters": {
+        "value": "`includeDomains`, `excludeDomains`",
+        "source": "https://docs.firecrawl.dev/api-reference/endpoint/search"
+      },
+      "sdks": {
+        "value": "Python, Node, Go, Java, Ruby, Rust, .NET, PHP, Elixir",
+        "source": "https://docs.firecrawl.dev/_llms/en/v2.txt"
+      },
+      "mcp": {
+        "value": "Hosted: https://mcp.firecrawl.dev/v2/mcp",
+        "source": "https://docs.firecrawl.dev/authentication.md"
+      },
+      "docs": "https://docs.firecrawl.dev",
+      "checked": "2026-12-16"
+    },
+    {
+      "api": "Jina (Search, s.jina.ai)",
+      "endpoint": {
+        "value": "GET https://s.jina.ai/{q} (POST also listed)",
+        "source": "https://docs.jina.ai/api.md"
+      },
+      "auth": {
+        "value": "`Authorization: Bearer` header (required for Search)",
+        "source": "https://docs.jina.ai/openapi.json"
+      },
+      "result_fields": {
+        "value": "URL, title, content, timestamp (when available)",
+        "source": "https://jina.ai/reader"
+      },
+      "page_content": {
+        "value": "Yes by default; `X-Respond-With: no-content` turns it off",
+        "source": "https://docs.jina.ai/api.md"
+      },
+      "news_research": {
+        "value": "`type`: `web`, `images`, `news`",
+        "source": "https://docs.jina.ai/api.md"
+      },
+      "date_filters": {
+        "value": "None found in the Search API docs checked",
+        "source": "https://docs.jina.ai/api.md"
+      },
+      "domain_filters": {
+        "value": "`site` param or `X-Site` header",
+        "source": "https://docs.jina.ai/api.md"
+      },
+      "sdks": {
+        "value": "None listed in the API docs checked",
+        "source": "https://docs.jina.ai/api.md"
+      },
+      "mcp": {
+        "value": "Hosted: https://mcp.jina.ai/v1 (`search_web`, `search_arxiv`, `read_url`, others)",
+        "source": "https://github.com/jina-ai/MCP"
+      },
+      "docs": "https://docs.jina.ai",
+      "checked": "2026-12-16"
+    },
+    {
+      "api": "Parallel (Search API)",
+      "endpoint": {
+        "value": "POST https://api.parallel.ai/v1/search",
+        "source": "https://docs.parallel.ai/api-reference/search/search"
+      },
+      "auth": {
+        "value": "`x-api-key` header",
+        "source": "https://docs.parallel.ai/api-reference/search/search"
+      },
+      "result_fields": {
+        "value": "`url`, `title`, `publish_date`, `excerpts`",
+        "source": "https://docs.parallel.ai/api-reference/search/search"
+      },
+      "page_content": {
+        "value": "Excerpts (markdown) by default; size set by `max_chars_total`",
+        "source": "https://docs.parallel.ai/api-reference/search/search"
+      },
+      "news_research": {
+        "value": "No news or paper filter on this endpoint",
+        "source": "https://docs.parallel.ai/api-reference/search/search"
+      },
+      "date_filters": {
+        "value": "`advanced_settings.source_policy.after_date` (YYYY-MM-DD)",
+        "source": "https://docs.parallel.ai/api-reference/search/search"
+      },
+      "domain_filters": {
+        "value": "`source_policy.include_domains`, `exclude_domains`",
+        "source": "https://docs.parallel.ai/api-reference/search/search"
+      },
+      "sdks": {
+        "value": "Python and TypeScript, both `parallel-web`",
+        "source": "https://docs.parallel.ai/llms.txt"
+      },
+      "mcp": {
+        "value": "Hosted: https://mcp.parallel.ai/mcp (`web_search`, `web_fetch`, others)",
+        "source": "https://docs.parallel.ai/search/search-mcp.md"
+      },
+      "docs": "https://docs.parallel.ai",
+      "checked": "2026-12-16"
+    },
+    {
+      "api": "Perplexity (Search API)",
+      "endpoint": {
+        "value": "POST https://api.perplexity.ai/search",
+        "source": "https://docs.perplexity.ai/api-reference/search-post.md"
+      },
+      "auth": {
+        "value": "`Authorization: Bearer` header",
+        "source": "https://docs.perplexity.ai/api-reference/search-post.md"
+      },
+      "result_fields": {
+        "value": "`title`, `url`, `snippet`, `date`, `last_updated`",
+        "source": "https://docs.perplexity.ai/api-reference/search-post.md"
+      },
+      "page_content": {
+        "value": "Extracted page text in `snippet` (not the full page), length set by `max_tokens_per_page`",
+        "source": "https://docs.perplexity.ai/api-reference/search-post.md"
+      },
+      "news_research": {
+        "value": "No news or paper filter; `search_type`: `web`, `fast`, `people`",
+        "source": "https://docs.perplexity.ai/api-reference/search-post.md"
+      },
+      "date_filters": {
+        "value": "`search_recency_filter`; `search_after_date_filter`, `search_before_date_filter`; `last_updated_after_filter`, `last_updated_before_filter` (MM/DD/YYYY); `snapshot_as_of`",
+        "source": "https://docs.perplexity.ai/api-reference/search-post.md"
+      },
+      "domain_filters": {
+        "value": "`search_domain_filter` (up to 200; `-` prefix excludes)",
+        "source": "https://docs.perplexity.ai/api-reference/search-post.md"
+      },
+      "sdks": {
+        "value": "Python `perplexityai`, TS `@perplexity-ai/perplexity_ai`",
+        "source": "https://docs.perplexity.ai/docs/sdk/overview.md"
+      },
+      "mcp": {
+        "value": "Hosted: https://api.perplexity.ai/mcp; local `@perplexity-ai/mcp-server`",
+        "source": "https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server.md"
+      },
+      "docs": "https://docs.perplexity.ai",
+      "checked": "2026-12-16"
+    },
+    {
+      "api": "SerpApi (Google Search API)",
+      "endpoint": {
+        "value": "https://serpapi.com/search?engine=google",
+        "source": "https://serpapi.com/search-api"
+      },
+      "auth": {
+        "value": "`api_key` query parameter",
+        "source": "https://serpapi.com/search-api"
+      },
+      "result_fields": {
+        "value": "`organic_results`: `position`, `title`, `link`, `displayed_link`, `snippet`, `date`, `sitelinks`, others",
+        "source": "https://serpapi.com/search-api"
+      },
+      "page_content": {
+        "value": "No full page; snippets (also `output=md` of the results page)",
+        "source": "https://serpapi.com/search-api"
+      },
+      "news_research": {
+        "value": "News: `tbm=nws`; other Google verticals via separate engines",
+        "source": "https://serpapi.com/search-api"
+      },
+      "date_filters": {
+        "value": "`tbs` (Google advanced search parameters, including dates)",
+        "source": "https://serpapi.com/search-api"
+      },
+      "domain_filters": {
+        "value": "`site:` in the query (not with `tbm=nws`)",
+        "source": "https://serpapi.com/search-api"
+      },
+      "sdks": {
+        "value": "Python, JavaScript, Ruby, Go, PHP, Java, Rust, .NET, Swift, C++",
+        "source": "https://serpapi.com/integrations.md"
+      },
+      "mcp": {
+        "value": "github.com/serpapi/serpapi-mcp",
+        "source": "https://serpapi.com/integrations.md"
+      },
+      "docs": "https://serpapi.com/search-api",
+      "checked": "2026-12-16"
+    },
+    {
+      "api": "Tavily",
+      "endpoint": {
+        "value": "POST https://api.tavily.com/search",
+        "source": "https://docs.tavily.com/documentation/api-reference/endpoint/search"
+      },
+      "auth": {
+        "value": "`Authorization: Bearer` header",
+        "source": "https://docs.tavily.com/documentation/api-reference/endpoint/search"
+      },
+      "result_fields": {
+        "value": "`title`, `url`, `content`, `score`; `raw_content`, `published_date`, `favicon` when requested",
+        "source": "https://docs.tavily.com/documentation/api-reference/endpoint/search"
+      },
+      "page_content": {
+        "value": "Yes: `include_raw_content` (`markdown` or `text`)",
+        "source": "https://docs.tavily.com/documentation/api-reference/endpoint/search"
+      },
+      "news_research": {
+        "value": "`topic`: `general`, `news`, `finance`",
+        "source": "https://docs.tavily.com/documentation/api-reference/endpoint/search"
+      },
+      "date_filters": {
+        "value": "`time_range` (day/week/month/year); `start_date`, `end_date` (YYYY-MM-DD)",
+        "source": "https://docs.tavily.com/documentation/api-reference/endpoint/search"
+      },
+      "domain_filters": {
+        "value": "`include_domains`, `exclude_domains`",
+        "source": "https://docs.tavily.com/documentation/api-reference/endpoint/search"
+      },
+      "sdks": {
+        "value": "Python `tavily-python`, JS `@tavily/core`",
+        "source": "https://docs.tavily.com/llms.txt"
+      },
+      "mcp": {
+        "value": "Hosted: https://mcp.tavily.com/mcp/",
+        "source": "https://docs.tavily.com/llms.txt"
+      },
+      "docs": "https://docs.tavily.com",
+      "checked": "2026-12-16"
+    },
+    {
+      "api": "TinySearch (TinyFish)",
+      "endpoint": {
+        "value": "GET https://api.search.tinyfish.ai",
+        "source": "https://docs.tinyfish.ai/tinysearch/api/search.md"
+      },
+      "auth": {
+        "value": "`X-API-Key` header",
+        "source": "https://docs.tinyfish.ai/tinysearch/api/search.md"
+      },
+      "result_fields": {
+        "value": "`position`, `site_name`, `title`, `snippet`, `url`, `date`; news adds `publisher`; papers add `authors`, `venue`, `year`, `cited_by_count`, `pdf_url`",
+        "source": "https://docs.tinyfish.ai/tinysearch/api/search.md"
+      },
+      "page_content": {
+        "value": "No; separate fetch endpoint (POST https://api.fetch.tinyfish.ai, markdown/html/json)",
+        "source": "https://docs.tinyfish.ai/tinyfetch/api/fetch.md"
+      },
+      "news_research": {
+        "value": "`domain_type`: `web`, `news`, `research_paper`",
+        "source": "https://docs.tinyfish.ai/tinysearch/api/search.md"
+      },
+      "date_filters": {
+        "value": "`recency_minutes`; `after_date`, `before_date` (YYYY-MM-DD); `pub_year_min`, `pub_year_max` for papers",
+        "source": "https://docs.tinyfish.ai/tinysearch/api/search.md"
+      },
+      "domain_filters": {
+        "value": "`include_domains`, `exclude_domains`",
+        "source": "https://docs.tinyfish.ai/tinysearch/api/search.md"
+      },
+      "sdks": {
+        "value": "Python `tinyfish`, TS `@tiny-fish/sdk`",
+        "source": "https://docs.tinyfish.ai/tinysearch/api/search.md"
+      },
+      "mcp": {
+        "value": "Hosted: https://agent.tinyfish.ai/mcp (OAuth)",
+        "source": "https://docs.tinyfish.ai/mcp-integration/index.md"
+      },
+      "docs": "https://docs.tinyfish.ai",
+      "checked": "2026-12-16"
+    },
+    {
+      "api": "You.com (Search API)",
+      "endpoint": {
+        "value": "POST https://ydc-index.io/v1/search",
+        "source": "https://you.com/docs/api-reference/search/v1-search"
+      },
+      "auth": {
+        "value": "`X-API-Key` header",
+        "source": "https://you.com/docs/api-reference/search/v1-search"
+      },
+      "result_fields": {
+        "value": "`url`, `title`, `description`, `page_age`, `thumbnail_url`, `favicon_url`, `contents.highlights`",
+        "source": "https://you.com/docs/api-reference/search/v1-search"
+      },
+      "page_content": {
+        "value": "Yes: `extraction.extraction_mode` `highlights` (default) or `full_page`",
+        "source": "https://you.com/docs/api-reference/search/v1-search"
+      },
+      "news_research": {
+        "value": "No news or paper filter on this endpoint; `knowledge` object for licensed sources",
+        "source": "https://you.com/docs/api-reference/search/v1-search"
+      },
+      "date_filters": {
+        "value": "`freshness`: `day`, `week`, `month`, `year`, or `YYYY-MM-DDtoYYYY-MM-DD`",
+        "source": "https://you.com/docs/api-reference/search/v1-search"
+      },
+      "domain_filters": {
+        "value": "`include_domains`, `exclude_domains`, `boost_domains`",
+        "source": "https://you.com/docs/api-reference/search/v1-search"
+      },
+      "sdks": {
+        "value": "Python `youdotcom` (TS `@youdotcom-oss/sdk` marked deprecated)",
+        "source": "https://you.com/docs/sdks/python-sdk"
+      },
+      "mcp": {
+        "value": "Hosted: https://api.you.com/mcp; package `@youdotcom-oss/mcp`",
+        "source": "https://you.com/docs/integrations-overview.md"
+      },
+      "docs": "https://you.com/docs",
+      "checked": "2026-12-16"
+    }
+  ]
+}
