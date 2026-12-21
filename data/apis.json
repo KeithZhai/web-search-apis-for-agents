@@ -344,8 +344,8 @@
         "source": "https://docs.tinyfish.ai/tinysearch/api/search.md"
       },
       "page_content": {
-        "value": "No; separate fetch endpoint (POST https://api.fetch.tinyfish.ai, markdown/html/json)",
-        "source": "https://docs.tinyfish.ai/tinyfetch/api/fetch.md"
+        "value": "Optional: the `fetch` parameter (JSON config, off by default) adds `fetch` page content to each result; a separate fetch endpoint (POST https://api.fetch.tinyfish.ai) also exists",
+        "source": "https://agent.tinyfish.ai/v1/openapi/search"
       },
       "news_research": {
         "value": "`domain_type`: `web`, `news`, `research_paper`",
@@ -368,7 +368,7 @@
         "source": "https://docs.tinyfish.ai/mcp-integration/index.md"
       },
       "docs": "https://docs.tinyfish.ai",
-      "checked": "2026-12-16"
+      "checked": "2026-12-21"
     },
     {
       "api": "You.com (Search API)",
