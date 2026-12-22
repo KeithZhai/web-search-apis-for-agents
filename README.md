@@ -1,4 +1,6 @@
-# Web search APIs for agents: a feature matrix
+# Compare search API providers for AI agents: a feature matrix (2026)
+
+**Short answer:** ten web search APIs are commonly wired into AI agents: Brave Search API, Exa, Firecrawl, Jina (s.jina.ai), Parallel, Perplexity Search API, SerpApi, Tavily, TinySearch (TinyFish) and You.com. The difference that matters most for an agent is page content. Exa, Firecrawl, Jina, Tavily and You.com can return page text with each result; TinySearch can too, with its optional `fetch` parameter (off by default); Parallel and Perplexity return excerpts; Brave and SerpApi return snippets. After that, compare news and research filters, date and domain filters, SDKs and MCP servers, which the matrix below lists with a source link per cell.
 
 A factual, sourced comparison of the web search APIs that developers wire into AI agents. One row per API. Every cell links to the vendor's own public documentation that it was taken from.
 
