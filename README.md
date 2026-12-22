@@ -142,7 +142,7 @@ Alphabetical. Each section summarizes that provider's row in the matrix; the mat
 - [SerpApi alternatives](https://github.com/KeithZhai/serpapi-alternatives)
 - [Tavily alternatives](https://github.com/KeithZhai/tavily-alternatives)
 - Browser side: [Browserbase alternatives](https://github.com/KeithZhai/browserbase-alternatives), [Letting an AI agent use sites that need a login](https://github.com/KeithZhai/ai-agent-website-login)
-- Data: [search freshness spot check, 8 developer questions, Dec 16, 2026](https://huggingface.co/datasets/keithzhai/search-freshness-check) (Hugging Face dataset; method and raw results)
+- Data: [search freshness spot check, 8 developer questions, Dec 16, 2026](https://huggingface.co/datasets/keithzhai/search-freshness-check) (Hugging Face dataset; method and raw results); write-up: [Do web search APIs find answers that changed this week?](https://keithzhai.hashnode.dev/do-web-search-apis-find-answers-that-changed-this-week-a-small-reproducible-check)
 
 ## License
 
