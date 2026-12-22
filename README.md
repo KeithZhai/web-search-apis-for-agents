@@ -1,4 +1,4 @@
-# Compare search API providers for AI agents: a feature matrix (2026)
+# Compare search API providers for AI agents (2026): 10 APIs side by side
 
 **Short answer:** ten web search APIs are commonly wired into AI agents: Brave Search API, Exa, Firecrawl, Jina (s.jina.ai), Parallel, Perplexity Search API, SerpApi, Tavily, TinySearch (TinyFish) and You.com. The difference that matters most for an agent is page content. Exa, Firecrawl, Jina, Tavily and You.com can return page text with each result; TinySearch can too, with its optional `fetch` parameter (off by default); Parallel and Perplexity return excerpts; Brave and SerpApi return snippets. After that, compare news and research filters, date and domain filters, SDKs and MCP servers, which the matrix below lists with a source link per cell.
 
@@ -8,7 +8,7 @@ A factual, sourced comparison of the web search APIs that developers wire into A
 
 **Disclosure:** this repository is maintained by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the rows). To keep it fair, every cell must cite the vendor's own docs, and vendors are invited to correct their own row (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
-Last checked: **2026-12-16** (per-row dates in [`data/apis.json`](data/apis.json)).
+Last checked: **2026-12-16** (per-row dates in [`data/apis.json`](data/apis.json)). Page last updated Dec 22, 2026.
 
 ## Columns
 
@@ -49,9 +49,84 @@ The table is generated from [`data/apis.json`](data/apis.json): one object per A
 python3 scripts/render.py
 ```
 
+## The providers, one by one
+
+Alphabetical. Each section summarizes that provider's row in the matrix; the matrix cells carry the source links.
+
+### [Brave Search API](https://api-dashboard.search.brave.com/app/documentation/web-search)
+
+- `title`, `url`, `description` and `extra_snippets`; no full page in the search call.
+- News on a separate endpoint; `freshness` for dates; `site:` and Goggles for domains.
+- MCP: `@brave/brave-search-mcp-server`.
+
+### [Exa](https://exa.ai/docs)
+
+- Page text, highlights or a summary per result through `contents`.
+- `category` covers news, company, people, financial reports and more; published-date and domain filters.
+- SDKs: `exa-py`, `exa-js`. Hosted MCP: mcp.exa.ai/mcp.
+
+### [Firecrawl](https://docs.firecrawl.dev)
+
+- Search plus scraping: `scrapeOptions.formats` returns Markdown, HTML or a summary per result.
+- `sources` include web, news, images and papers; `tbs` or a `date` range; include and exclude domains.
+- SDKs in nine languages. Hosted MCP: mcp.firecrawl.dev/v2/mcp.
+
+### [Jina (s.jina.ai)](https://docs.jina.ai)
+
+- Returns page content by default; `X-Respond-With: no-content` turns it off.
+- `type`: web, images, news; `site` for domains; no date filter found in the docs checked.
+- Hosted MCP: mcp.jina.ai/v1.
+
+### [Parallel (Search API)](https://docs.parallel.ai)
+
+- Markdown excerpts per result, sized by `max_chars_total`.
+- `after_date`, include and exclude domains; no news or paper filter on this endpoint.
+- SDKs: `parallel-web` (Python, TypeScript). Hosted MCP: mcp.parallel.ai/mcp.
+
+### [Perplexity (Search API)](https://docs.perplexity.ai)
+
+- Extracted page text in `snippet`, length set by `max_tokens_per_page`.
+- Date options: recency, published and last-updated ranges, `snapshot_as_of`; up to 200 domains in `search_domain_filter`.
+- SDKs: Python and TypeScript. Hosted MCP: api.perplexity.ai/mcp.
+
+### [SerpApi (Google Search API)](https://serpapi.com/search-api)
+
+- Google's results page as JSON: organic results with snippets, plus sitelinks and other blocks; no full page.
+- News via `tbm=nws`, other verticals via separate engines; dates via `tbs`; `site:` for domains.
+- SDKs in ten languages. MCP: github.com/serpapi/serpapi-mcp.
+
+### [Tavily](https://docs.tavily.com)
+
+- Page text with `include_raw_content` (Markdown or text).
+- `topic`: general, news, finance; `time_range` or a date window; include and exclude domains.
+- SDKs: `tavily-python`, `@tavily/core`. Hosted MCP: mcp.tavily.com/mcp.
+
+### [TinySearch (TinyFish)](https://docs.tinyfish.ai)
+
+- Snippet per result by default; the optional `fetch` parameter (off by default) adds page content; a separate fetch endpoint also exists.
+- `domain_type`: web, news (adds `publisher`), research papers (adds authors, venue, year, citations); `recency_minutes` or a date window; include and exclude domains.
+- SDKs: `tinyfish`, `@tiny-fish/sdk`. Hosted MCP: agent.tinyfish.ai/mcp.
+
+### [You.com (Search API)](https://you.com/docs)
+
+- Highlights by default, or the full page with `extraction_mode: full_page`.
+- `freshness`; include, exclude and boost domains; no news or paper filter on this endpoint.
+- SDK: `youdotcom` (Python). Hosted MCP: api.you.com/mcp.
+
+## FAQ
+
+**Which search APIs return page text in the search call?** Exa, Firecrawl, Jina, Tavily and You.com; TinySearch with its optional `fetch` parameter. Parallel and Perplexity return excerpts; Brave and SerpApi return snippets.
+
+**Which have a news mode?** Brave (separate endpoint), Exa (`category`), Firecrawl (`sources`), Jina (`type`), SerpApi (`tbm=nws`), Tavily (`topic`) and TinySearch (`domain_type`). The matrix lists none for Parallel, Perplexity or You.com's search endpoint.
+
+**Which have a hosted MCP server?** Exa, Firecrawl, Jina, Parallel, Perplexity, Tavily, TinySearch and You.com. Brave and SerpApi publish servers you run yourself.
+
+**Is this a ranking?** No. For outcome tests, see the independent benchmarks below, and run your own queries.
+
 ## Independent benchmarks
 
 - [ScrapingBench](https://www.scrapingbench.com/search) ([opencoredev/scraping-bench](https://github.com/opencoredev/scraping-bench)), v2 run of Oct 19, 2026. **Search track** (30 tasks, answers script-checked against official sources): Linkup 28/30; Firecrawl and TinyFish 26/30; Context.dev 25/30; String 23/30; You.com and Browserbase 21/30. The page marks the gaps between Linkup and the 26/30 group as possibly chance. **Scrape track** ([results](https://www.scrapingbench.com/scrape), 40 tasks): TinyFish 31/40, 7th of 10, behind Context.dev 38/40 and Firecrawl 32/40, among others; in the newer v3.1 scrape run (Nov 25, 2026, different tasks) TinyFish scored 47%, 4th of 6. Exa, Tavily, Brave, Parallel and SerpApi were not in these runs. Checked Dec 22, 2026.
+- [search-api-hillclimb](https://github.com/Chinteyley/search-api-hillclimb), Nov 8, 2026: ten providers, the weakest dropped each round. TinyFish scored 55/60 and dropped out after the qualifier (24 questions). In the coding round (36 questions) TinyFish 34/36, same as Tavily and Firecrawl; Exa, Parallel, Context.dev and You.com 36/36. Checked Dec 22, 2026.
 
 ## Related comparisons
 
