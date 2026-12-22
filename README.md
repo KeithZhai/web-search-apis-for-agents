@@ -6,7 +6,7 @@ A factual, sourced comparison of the web search APIs that developers wire into A
 
 **What this is not:** a ranking, a benchmark or a buying guide. There is no "best" column, no scores and no pricing. Rows are in alphabetical order.
 
-**Disclosure:** this repository is maintained by Keith Zhai, who works at TinyFish, maker of TinySearch (one of the rows). To keep it fair, every cell must cite the vendor's own docs, and vendors are invited to correct their own row (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+**Disclosure:** this repository is maintained by Keith Zhai, who works at TinyFish, maker of TinySearch, a web search API built for agents (one of the rows). To keep it fair, every cell must cite the vendor's own docs, and vendors are invited to correct their own row (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 Last checked: **2026-12-16** (per-row dates in [`data/apis.json`](data/apis.json)). Page last updated Dec 22, 2026.
 
