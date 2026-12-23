@@ -397,7 +397,7 @@
         "source": "https://you.com/docs/api-reference/search/v1-search"
       },
       "domain_filters": {
-        "value": "`include_domains`, `exclude_domains`, `boost_domains`",
+        "value": "`include_domains` or `exclude_domains` (not both); `boost_domains` (with `exclude_domains`, not `include_domains`)",
         "source": "https://you.com/docs/api-reference/search/v1-search"
       },
       "sdks": {
