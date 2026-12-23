@@ -61,7 +61,7 @@
         "source": "https://exa.ai/docs/reference/search"
       },
       "news_research": {
-        "value": "`category`: `news`, `publication`, `company`, `personal site`, `financial report`, `people`",
+        "value": "`category` (marked legacy): `news`, `publication`, `company`, `personal site`, `financial report`, `people`",
         "source": "https://exa.ai/docs/reference/search"
       },
       "date_filters": {
