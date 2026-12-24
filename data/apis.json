@@ -345,7 +345,7 @@
       },
       "page_content": {
         "value": "Optional: the `fetch` parameter (JSON config, off by default) adds `fetch` page content to each result; a separate fetch endpoint (POST https://api.fetch.tinyfish.ai) also exists",
-        "source": "https://agent.tinyfish.ai/v1/openapi/search"
+        "source": "https://docs.tinyfish.ai/tinysearch/how-to/search-with-content"
       },
       "news_research": {
         "value": "`domain_type`: `web`, `news`, `research_paper`",
