@@ -344,8 +344,8 @@
         "source": "https://docs.tinyfish.ai/tinysearch/api/search.md"
       },
       "page_content": {
-        "value": "Optional: the `fetch` parameter (JSON config, off by default) adds `fetch` page content to each result; a separate fetch endpoint (POST https://api.fetch.tinyfish.ai) also exists",
-        "source": "https://docs.tinyfish.ai/tinysearch/how-to/search-with-content"
+        "value": "Not in the search result; full page text through the separate TinyFetch endpoint (POST https://api.fetch.tinyfish.ai), search then fetch",
+        "source": "https://docs.tinyfish.ai/tinysearch/how-to/search-then-fetch.md"
       },
       "news_research": {
         "value": "`domain_type`: `web`, `news`, `research_paper`",
